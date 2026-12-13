@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yenilenebilir Enerji Sistemleri Rehberi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Literata:wght@400;600&display=swap">
+<style>
+/* Bootstrap 5 sınıf adlarının kullanılan alt kümesi (12 sütunlu grid) */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #eef4f6;
+  --ink: #14262e;
+  --mute: #4c6169;
+  --card: #ffffff;
+  --line: #cfdde2;
+  --sun: #e8a200;
+  --wind: #0e7c86;
+  --hydro: #1f5fa8;
+  --geo: #b5472b;
+  --bio: #5b8c3a;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1c22;
+    --ink: #e6f0f3;
+    --mute: #9db3bb;
+    --card: #16272e;
+    --line: #2a4049;
+  }
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.75 Literata, Georgia, serif;
+}
+h1, h2, h3, .navbar-brand {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.15;
+  margin: 0 0 .75rem;
+}
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 800; }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1rem; max-width: 68ch; }
+a { color: inherit; }
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Grid: telefonda tek sütun, 768px ve üstünde 12 sütun */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.align-items-start { align-items: start; }
+@media (min-width: 768px) {
+  .row { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem; }
+  .col-md-7 { grid-column: span 7; }
+  .col-md-5 { grid-column: span 5; }
+  .col-md-4 { grid-column: span 4; }
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: .9rem 0;
+}
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+.navbar-collapse { flex: 1 0 100%; }
+.navbar-nav {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-link {
+  display: block;
+  padding: .85rem .4rem;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--mute);
+  font: 600 .95rem "Bricolage Grotesque", system-ui, sans-serif;
+}
+.nav-link:hover { color: var(--ink); }
+.navbar-toggler {
+  background: none;
+  border: 1px solid var(--line);
+  color: inherit;
+  border-radius: .4rem;
+  font-size: 1.1rem;
+  min-width: 44px;
+  min-height: 44px;
+}
+.collapse:not(.show) { display: none; }
+.collapsing {
+  height: 0;
+  overflow: hidden;
+  transition: height .3s;
+}
+@media (min-width: 992px) {
+  .navbar-expand-lg .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+    flex-grow: 0;
+  }
+  .navbar-expand-lg .navbar-nav { flex-direction: row; }
+  .nav-link { padding: .45rem .7rem; border-bottom: 0; }
+  .navbar-toggler { display: none; }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  height: 100%;
+}
+.card-body { padding: 1.25rem 1.4rem; }
+.list-group { list-style: none; margin: 0; padding: 0; }
+.list-group-item {
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .97rem;
+}
+.list-group-item:last-child { border-bottom: 0; }
+.badge {
+  display: inline-block;
+  padding: .2rem .6rem;
+  border-radius: .3rem;
+  font: 600 .85rem "Bricolage Grotesque", system-ui, sans-serif;
+  background: var(--c);
+  color: #fff;
+}
+.badge.sun { color: #14262e; }
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: .95rem;
+}
+.table th, .table td {
+  padding: .65rem .75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.table-responsive { overflow-x: auto; }
+.text-muted { color: var(--mute); }
+.fw-bold { font-weight: 600; }
+.small { font-size: .9rem; }
+:focus-visible {
+  outline: 3px solid var(--hydro);
+  outline-offset: 2px;
+}
+
+/* Sayfaya özgü */
+.hero { padding: 1.5rem 0 2.5rem; }
+.src {
+  border-top: 1px solid var(--line);
+  padding: 2.5rem 0;
+}
+.src .intro {
+  border-left: .4rem solid var(--c);
+  padding-left: 1rem;
+}
+.formula {
+  font: 600 1.3rem "Bricolage Grotesque", system-ui, sans-serif;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+.big {
+  font: 800 2rem "Bricolage Grotesque", system-ui, sans-serif;
+  color: var(--wind);
+}
+.item {
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+}
+.item:first-child { padding-top: 0; }
+footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0;
+  color: var(--mute);
+  font-size: .95rem;
+}
+@media (min-width: 768px) {
+  .src { padding: 3.5rem 0; }
+}
+@media (min-width: 992px) {
+  .hero { padding: 4rem 0; }
+  .src { padding: 4.5rem 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .collapsing { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<nav class="navbar navbar-expand-lg">
+  <a class="navbar-brand" href="#top">Yenilenebilir Enerji</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç">☰</button>
+  <div class="collapse navbar-collapse" id="menu">
+    <ul class="navbar-nav">
+      <li><a class="nav-link" href="#gunes">Güneş</a></li>
+      <li><a class="nav-link" href="#ruzgar">Rüzgâr</a></li>
+      <li><a class="nav-link" href="#hidro">Hidroelektrik</a></li>
+      <li><a class="nav-link" href="#jeotermal">Jeotermal</a></li>
+      <li><a class="nav-link" href="#biyokutle">Biyokütle</a></li>
+      <li><a class="nav-link" href="#karsilastirma">Karşılaştırma</a></li>
+      <li><a class="nav-link" href="#depolama">Depolama</a></li>
+      <li><a class="nav-link" href="#turkiye">Türkiye</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="row">
+    <div class="col-md-7">
+      <h1>Güneşten, rüzgârdan, sudan: elektriğin yeni kaynakları</h1>
+      <p class="text-muted">Yenilenebilir enerji sistemleri, doğada kendini sürekli yenileyen akışlardan elektrik, ısı ve yakıt üretir. Bu rehber beş ana kaynağın nasıl çalıştığını, birbirinden farkını ve şebekeye nasıl bağlandığını anlatır.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="src" id="gunes">
+  <div class="row align-items-start">
+    <div class="col-md-7" style="--c: var(--sun)">
+      <div class="intro"><span class="badge sun">Güneş enerjisi</span><h2>Işığı doğrudan elektriğe çevirmek</h2></div>
+      <p>Fotovoltaik (PV) paneller, genellikle silikondan yapılan yarı iletken hücrelerdir. Işık hücreye çarpınca elektronlar serbest kalır ve doğru akım oluşur. Evirici (inverter) bu akımı şebekenin kullandığı alternatif akıma çevirir.</p>
+      <p>Yoğunlaştırıcı güneş enerjisi santralleri (CSP) ise aynalarla ışığı bir noktaya toplar, ısıtılan akışkanla buhar üretir ve türbin döndürür. Isı, erimiş tuz gibi ortamlarda depolanabildiği için gün batımından sonra da elektrik üretmek mümkündür.</p>
+      <p>Çatı sistemleri tüketimin yanında üretim yapar ve şebeke yükünü azaltır. Büyük arazi santralleri ise megavatlarca kapasiteyi tek noktada toplar. Panel verimi güneşlenme, sıcaklık, eğim ve gölgelenmeden etkilenir; yüksek sıcaklık verimi düşürür.</p>
+    </div>
+    <div class="col-md-5">
+      <div class="card"><div class="card-body">
+        <h3>Hızlı bilgiler</h3>
+        <ul class="list-group">
+          <li class="list-group-item">Ticari modül verimi: yaklaşık %18–24</li>
+          <li class="list-group-item">Kapasite faktörü: konuma göre yaklaşık %15–30</li>
+          <li class="list-group-item">Ömür: genellikle 25–30 yıl</li>
+          <li class="list-group-item">Güçlü yan: modüler, hızlı kurulum, düşük işletme maliyeti</li>
+          <li class="list-group-item">Zorluk: geceleri üretmez, üretim değişkendir</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="src" id="ruzgar">
+  <div class="row align-items-start">
+    <div class="col-md-7" style="--c: var(--wind)">
+      <div class="intro"><span class="badge">Rüzgâr enerjisi</span><h2>Havanın hareketini döner kanatlara aktarmak</h2></div>
+      <p>Rüzgâr türbini kanatları havadan enerji alır, rotor bir şaft ve çoğu zaman dişli kutusu üzerinden jeneratörü döndürür. Kule yüksek olduğu için daha hızlı ve daha düzenli rüzgâra ulaşır; kanat uzadıkça süpürülen alan ve güç artar.</p>
+      <p>Karadaki türbinler kurulum ve bakım açısından ucuzdur. Denizde ise rüzgâr daha güçlü ve daha düzenli eser, ancak temel, kablo ve bakım maliyetleri yüksektir. Yüzer platformlar, derin sularda da türbin kurmayı mümkün kılar.</p>
+      <p>Yerleşim için rüzgâr ölçümleri, kuş ve yarasa göçü, gürültü ve görsel etki birlikte değerlendirilir. Türbinler çok düşük ve çok yüksek rüzgâr hızlarında kendini devre dışı bırakır.</p>
+      <div class="formula">P = ½ · ρ · A · v³ · Cp</div>
+      <p class="small text-muted">ρ: hava yoğunluğu, A: rotor alanı, v: rüzgâr hızı, Cp: güç katsayısı (Betz sınırı: en fazla yaklaşık 0,593).</p>
+      <p class="big">5 m/s → 10 m/s: 8 kat güç</p>
+    </div>
+    <div class="col-md-5">
+      <div class="card"><div class="card-body">
+        <h3>Hızlı bilgiler</h3>
+        <ul class="list-group">
+          <li class="list-group-item">Kapasite faktörü: kara yaklaşık %25–45, deniz yaklaşık %40–55</li>
+          <li class="list-group-item">Ömür: genellikle 20–25 yıl</li>
+          <li class="list-group-item">Güçlü yan: düşük yakıt maliyeti, gece de üretir</li>
+          <li class="list-group-item">Zorluk: değişken rüzgâr, yerel itirazlar, şebeke bağlantısı</li>
+          <li class="list-group-item">Kuralı hatırlayın: hız iki katına çıkarsa güç sekiz katına çıkar</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="src" id="hidro">
+  <div class="row align-items-start">
+    <div class="col-md-7" style="--c: var(--hydro)">
+      <div class="intro"><span class="badge">Hidroelektrik</span><h2>Yükseklik farkından elektrik üretmek</h2></div>
+      <p>Barajlı santrallerde su biriktirilir, cebri boru ile türbine indirilir ve jeneratör döndürülür. Rezervuar, enerjiyi ihtiyaç anına kadar tutan doğal bir depo gibi çalışır, bu yüzden hidroelektrik şebeke dengesi için değerlidir.</p>
+      <p>Nehir tipi santraller büyük rezervuar oluşturmadan akışı kullanır; etkileri daha küçüktür ama üretim mevsime bağlıdır. Pompaj depolamalı santraller ucuz elektrik varken suyu yukarı çıkarır, talep artınca geri bırakır; bugün şebekenin en yaygın büyük ölçekli depolama yöntemidir.</p>
+      <p>Barajlar nehir ekosistemini, balık göçünü ve tortu akışını değiştirebilir; bazen yerleşimlerin taşınmasını gerektirir. Kuraklık da üretimi düşürür, bu nedenle iklim değişikliği planlamada dikkate alınır.</p>
+    </div>
+    <div class="col-md-5">
+      <div class="card"><div class="card-body">
+        <h3>Hızlı bilgiler</h3>
+        <ul class="list-group">
+          <li class="list-group-item">Türbin verimi: genellikle %90’ın üzerinde</li>
+          <li class="list-group-item">Ömür: onlarca yıl, bakımla 50–100 yıl</li>
+          <li class="list-group-item">Güçlü yan: ayarlanabilir, uzun ömürlü, depolama sağlar</li>
+          <li class="list-group-item">Zorluk: ekolojik ve sosyal etkiler, kuraklık riski</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="src" id="jeotermal">
+  <div class="row align-items-start">
+    <div class="col-md-7" style="--c: var(--geo)">
+      <div class="intro"><span class="badge">Jeotermal</span><h2>Yerin altındaki ısıyı kullanmak</h2></div>
+      <p>Yer kabuğunun derinliklerindeki sıcak su ve buhar kuyularla yüzeye çıkarılır. Yüksek sıcaklıklı sahalarda buhar doğrudan türbini döndürür; orta sıcaklıklarda ise ikili çevrim (binary) santralleri, düşük kaynama noktalı bir akışkanı ısıtarak elektrik üretir.</p>
+      <p>Elektriğin yanı sıra bölgesel ısıtma, sera ısıtma ve termal turizm gibi doğrudan kullanımlar da yaygındır. Kullanılan akışkan çoğu santralde yeniden yer altına enjekte edilir; böylece rezervuar basıncı korunur.</p>
+      <p>Jeotermal, hava koşullarından bağımsız olduğu için yıl boyu sabit üretim sağlar. Ancak uygun saha her yerde bulunmaz, sondaj maliyetlidir ve bazı sahalarda gaz emisyonu ile mikro depremlerin izlenmesi gerekir.</p>
+    </div>
+    <div class="col-md-5">
+      <div class="card"><div class="card-body">
+        <h3>Hızlı bilgiler</h3>
+        <ul class="list-group">
+          <li class="list-group-item">Kapasite faktörü: sıklıkla %70–90</li>
+          <li class="list-group-item">Tür: kuru buhar, flaş buhar, ikili çevrim</li>
+          <li class="list-group-item">Güçlü yan: kesintisiz ve öngörülebilir üretim</li>
+          <li class="list-group-item">Zorluk: saha bağımlılığı, yüksek başlangıç riski</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="src" id="biyokutle">
+  <div class="row align-items-start">
+    <div class="col-md-7" style="--c: var(--bio)">
+      <div class="intro"><span class="badge">Biyokütle</span><h2>Organik maddeden ısı, elektrik ve yakıt</h2></div>
+      <p>Odun, tarım atıkları, hayvansal gübre ve organik çöp doğrudan yakılabilir ya da dönüştürülebilir. Havasız çürütme (anaerobik sindirim) biyogaz üretir; bu gaz motorlarda elektrik ve ısı için kullanılır, arıtılırsa doğal gaz şebekesine verilebilir.</p>
+      <p>Biyoetanol ve biyodizel gibi sıvı yakıtlar ulaşımda fosil yakıta ek olarak kullanılır. Atıktan enerji üretimi, çöp depolama sorununu azaltırken enerji de sağlar.</p>
+      <p>Biyokütlenin iklim yararı, kaynağın sürdürülebilir yönetilmesine bağlıdır. Ormansızlaşmaya ya da gıda üretimiyle rekabete yol açan uygulamalar yarar sağlamaz; en iyi senaryo, gerçek atık ve kalıntıların kullanılmasıdır.</p>
+    </div>
+    <div class="col-md-5">
+      <div class="card"><div class="card-body">
+        <h3>Hızlı bilgiler</h3>
+        <ul class="list-group">
+          <li class="list-group-item">Ürünler: elektrik, ısı, biyogaz, biyoyakıt</li>
+          <li class="list-group-item">Güçlü yan: ayarlanabilir, atıkları değerlendirir</li>
+          <li class="list-group-item">Zorluk: hammadde tedariki, hava kirliliği, arazi kullanımı</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="src" id="karsilastirma">
+  <h2>Kaynakları yan yana koyalım</h2>
+  <p class="text-muted">Değerler yaklaşık ve tipiktir; proje ve konuma göre değişir.</p>
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr><th>Kaynak</th><th>Nasıl çalışır?</th><th>Tipik kapasite faktörü</th><th>Güçlü yan</th><th>Ana zorluk</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="fw-bold">Güneş PV</td><td>Işık → elektrik (yarı iletken)</td><td>%15–30</td><td>Hızlı, modüler kurulum</td><td>Geceleri üretmez</td></tr>
+        <tr><td class="fw-bold">Rüzgâr</td><td>Kanat → jeneratör</td><td>%25–55</td><td>Düşük yakıt maliyeti</td><td>Değişken rüzgâr</td></tr>
+        <tr><td class="fw-bold">Hidroelektrik</td><td>Düşen su → türbin</td><td>%30–60</td><td>Ayarlanabilir, depolama</td><td>Ekolojik etki, kuraklık</td></tr>
+        <tr><td class="fw-bold">Jeotermal</td><td>Yer altı ısısı → buhar</td><td>%70–90</td><td>Sürekli üretim</td><td>Saha ve sondaj maliyeti</td></tr>
+        <tr><td class="fw-bold">Biyokütle</td><td>Organik madde → ısı/gaz</td><td>%50–85</td><td>Atığı değerlendirir</td><td>Sürdürülebilir hammadde</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="src" id="depolama">
+  <div class="row align-items-start">
+    <div class="col-md-5">
+      <h2>Değişkenliği yönetmek: depolama ve şebeke</h2>
+      <p class="text-muted">Güneş ve rüzgâr her zaman talebin olduğu anda üretmez. Sorunu tek bir teknoloji çözmez; depolama, esnek tüketim ve güçlü iletim birlikte çalışır.</p>
+    </div>
+    <div class="col-md-7">
+      <div class="item">
+        <h3>Bataryalar</h3>
+        <p>Lityum iyon bataryalar, özellikle lityum demir fosfat (LFP) türü, saniyeler içinde devreye girer ve birkaç saatlik depolama için yaygındır. Güneş santrallerinin yanında akşam talebini karşılamak için kullanılırlar.</p>
+      </div>
+      <div class="item">
+        <h3>Pompaj depolamalı hidroelektrik</h3>
+        <p>Fazla elektrikle su üst rezervuara pompalanır, ihtiyaç olunca türbinden geri bırakılır. Büyük kapasiteli ve uzun ömürlüdür; uygun topoğrafya gerektirir.</p>
+      </div>
+      <div class="item">
+        <h3>Yeşil hidrojen</h3>
+        <p>Yenilenebilir elektrikle suyun elektrolizinden elde edilen hidrojen, mevsimsel depolama ve çelik ya da gübre gibi elektriklendirilmesi zor sektörler için aday çözümdür. Dönüşüm kayıpları yüksektir, bu yüzden doğru yerde kullanılmalıdır.</p>
+      </div>
+      <div class="item">
+        <h3>Akıllı şebeke ve talep yönetimi</h3>
+        <p>Dijital sayaçlar, zamana göre tarifeler ve elektrikli araç şarjı gibi esnek yükler, tüketimi üretimin bol olduğu saatlere kaydırır. Bölgeler arası iletim hatları da farklı bölgelerdeki rüzgâr ve güneşin birbirini dengelemesini sağlar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="src" id="turkiye">
+  <h2>Türkiye’de yenilenebilir enerji</h2>
+  <div class="row">
+    <div class="col-md-4"><div class="card"><div class="card-body"><h3>Güneş</h3><p class="small">Özellikle Akdeniz, Ege ve İç Anadolu yüksek güneşlenme alır. Çatı ve arazi tipi projeler hızla yaygınlaşmaktadır.</p></div></div></div>
+    <div class="col-md-4"><div class="card"><div class="card-body"><h3>Rüzgâr</h3><p class="small">Ege ve Marmara kıyıları ile Çanakkale çevresi rüzgâr santralleri için öne çıkan bölgelerdir.</p></div></div></div>
+    <div class="col-md-4"><div class="card"><div class="card-body"><h3>Su ve jeotermal</h3><p class="small">Doğu Karadeniz ve Doğu Anadolu’daki nehirler hidroelektriği besler; Batı Anadolu’da jeotermal potansiyel yüksektir ve Türkiye bu alanda dünyanın önde gelen ülkeleri arasındadır.</p></div></div></div>
+  </div>
+  <p style="margin-top: 1.5rem">Ülkede yenilenebilir enerji, YEKDEM (Yenilenebilir Enerji Kaynakları Destekleme Mekanizması) ve YEKA (Yenilenebilir Enerji Kaynak Alanı) yarışmaları gibi araçlarla desteklenir. Yerli kaynaklar, enerjide dışa bağımlılığı azaltma hedefinin merkezindedir.</p>
+</section>
+
+</main>
+
+ <footer class="bg-dark text-white text-center py-4 border-top border-secondary">
+        <div class="container">
+            <p class="mb-1 fw-bold fs-5">Yenilenebilir Enerji Sistemleri</p>
+            <p class="mb-0 text-warning fw-semibold"> Deniz Çelebi 12/B</p>
+        </div>
+    </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
